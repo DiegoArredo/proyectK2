@@ -1,0 +1,83 @@
+---
+/**
+ * ============================================================================
+ * PREGUNTAS FRECUENTES — LAYOUT 2 COLUMNAS (src/components/Faq.astro)
+ * ============================================================================
+ * Acordeón HTML nativo con `<details>` y `<summary>` (0 JavaScript).
+ * En escritorio usa un layout de 2 columnas (`lg:grid-cols-12`):
+ * - Izquierda (5 cols): título + invitación directa a resolver dudas por WhatsApp.
+ * - Derecha (7 cols): las 4 preguntas frecuentes desplegables.
+ */
+
+import { buildWhatsAppUrl } from '../utils/whatsapp.js';
+
+const { section, items, business } = Astro.props;
+const whatsappUrl = buildWhatsAppUrl(business.whatsapp, business.defaultWhatsappText);
+---
+
+<section id="preguntas" class="py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+    {/* Columna izquierda: contexto y soporte directo por WhatsApp */}
+    <div class="lg:col-span-5">
+      {
+        section.eyebrow && (
+          <p class="text-xs font-bold tracking-widest text-primary uppercase">
+            {section.eyebrow}
+          </p>
+        )
+      }
+      <h2 class="mt-2 font-heading text-3xl leading-tight font-extrabold tracking-tight text-text sm:text-4xl">
+        {section.title}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-text-muted">
+        {section.subtitle}
+      </p>
+
+      <div class="mt-6 rounded-2xl border border-border bg-surface-alt p-5">
+        <p class="font-heading text-sm font-bold text-text">
+          ¿Prefieres consultarnos directo?
+        </p>
+        <p class="mt-1 text-sm text-text-muted">
+          Te orientamos sobre sesiones, valores y reembolso en menos de 10 minutos.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <span>{section.ctaLabel}</span>
+        </a>
+      </div>
+    </div>
+
+    {/* Columna derecha: acordeón nativo `<details>` / `<summary>` */}
+    <div class="space-y-3.5 lg:col-span-7">
+      {
+        items.map((item, index) => (
+          <details
+            open={index === 0}
+            class="group overflow-hidden rounded-2xl border border-border bg-surface-card shadow-2xs transition-colors open:border-primary/40"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-heading text-base font-bold text-text transition-colors hover:bg-surface-alt/60 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary sm:px-6 sm:py-5">
+              <span>{item.question}</span>
+
+              <span
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-alt text-primary transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </summary>
+
+            <div class="border-t border-border/80 px-5 pt-3.5 pb-5 text-sm leading-relaxed text-text-muted sm:px-6 sm:text-base">
+              {item.answer}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

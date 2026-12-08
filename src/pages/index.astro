@@ -1,0 +1,62 @@
+---
+/**
+ * ============================================================================
+ * PÁGINA PRINCIPAL — PLANTILLA 2: SERVICIOS Y RESERVAS (src/pages/index.astro)
+ * ============================================================================
+ * En Astro, `src/pages/index.astro` define la ruta `/`.
+ * Importamos el layout base, los componentes de sección y nuestra única fuente
+ * de verdad (`siteData.js`), pasando a cada bloque solo los `props` que necesita.
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import TrustMetrics from '../components/TrustMetrics.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import AboutStudio from '../components/AboutStudio.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+
+import { siteData } from '../data/siteData.js';
+---
+
+<BaseLayout seo={siteData.seo} businessName={siteData.business.name}>
+  {/* Navegación fija con scroll suave y menú móvil */}
+  <Navbar business={siteData.business} />
+
+  {/* Contenido semántico principal de la One-Page */}
+  <main id="contenido-principal">
+    <Hero hero={siteData.hero} business={siteData.business} />
+
+    <TrustMetrics metrics={siteData.metrics} />
+
+    <ServicesGrid
+      section={siteData.servicesSection}
+      services={siteData.services}
+      business={siteData.business}
+    />
+
+    <ProcessSteps section={siteData.processSection} steps={siteData.processSteps} />
+
+    <AboutStudio about={siteData.about} />
+
+    <Testimonials
+      section={siteData.testimonialsSection}
+      testimonials={siteData.testimonials}
+    />
+
+    <Faq section={siteData.faqSection} items={siteData.faq} business={siteData.business} />
+
+    <CtaBanner cta={siteData.ctaBanner} business={siteData.business} />
+  </main>
+
+  {/* Contacto, mapa, horarios y redes */}
+  <Footer business={siteData.business} />
+
+  {/* Botón discreto flotante de WhatsApp */}
+  <WhatsAppFloat business={siteData.business} />
+</BaseLayout>

@@ -1,0 +1,96 @@
+---
+/**
+ * ============================================================================
+ * SECCIÓN NOSOTROS / ESTUDIO Y CREDENCIALES (src/components/AboutStudio.astro)
+ * ============================================================================
+ * Presenta el enfoque clínico/profesional, una foto real del espacio o equipo
+ * (`loading="lazy"` porque vive debajo del Hero) y 3 respaldos concretos.
+ */
+
+const { about } = Astro.props;
+---
+
+<section id="nosotros" class="py-16 sm:py-20 lg:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    {/* Bloque superior: texto e imagen en 2 columnas desde desktop */}
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      {/* Historia y enfoque */}
+      <div class="lg:col-span-6">
+        {
+          about.eyebrow && (
+            <p class="text-xs font-bold tracking-widest text-primary uppercase">
+              {about.eyebrow}
+            </p>
+          )
+        }
+
+        <h2 class="mt-2 font-heading text-3xl leading-tight font-extrabold tracking-tight text-text sm:text-4xl">
+          {about.title}
+        </h2>
+
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-text-muted">
+          {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+
+      {/* Fotografía del estudio/consulta */}
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-3xl border border-border bg-surface-alt shadow-md">
+          <img
+            src={about.image}
+            alt={about.imageAlt}
+            width="1000"
+            height="750"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+
+    {/* 3 credenciales profesionales en fila en tablet/desktop (`md:grid-cols-3`) */}
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        about.credentials.map((credential) => (
+          <div class="rounded-2xl border border-border bg-surface-alt/70 p-6">
+            <div
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-primary shadow-2xs ring-1 ring-border"
+              aria-hidden="true"
+            >
+              {credential.icon === 'award' && (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8.5" r="5" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 13 7 21l5-2.5L17 21l-1.5-8" />
+                </svg>
+              )}
+              {credential.icon === 'receipt' && (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6M9 12h6" />
+                </svg>
+              )}
+              {credential.icon === 'mapPin' && (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+              )}
+              {!['award', 'receipt', 'mapPin'].includes(credential.icon) && (
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                </svg>
+              )}
+            </div>
+
+            <h3 class="mt-4 font-heading text-lg font-bold text-text">
+              {credential.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-text-muted">
+              {credential.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+# Dependencias de Node
+node_modules/
+
+# Salida generada por `npm run build` (esto es lo que se sube a Cloudflare Pages)
+dist/
+
+# Caché interna de Astro
+.astro/
+
+# Variables de entorno locales (si se agregan en el futuro)
+.env
+.env.*
+
+# Logs y archivos del sistema
+npm-debug.log*
+.DS_Store
+Thumbs.db

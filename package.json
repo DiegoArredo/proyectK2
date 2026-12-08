@@ -1,0 +1,17 @@
+{
+  "name": "plantilla-servicios-astro",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Plantilla One-Page reutilizable (white-label) con Astro y Tailwind CSS para negocios de servicios profesionales y reservas en Chile.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,75 @@
+/*
+ * ============================================================================
+ * ESTILOS GLOBALES Y TEMA WHITE-LABEL — PLANTILLA 2 (SERVICIOS Y RESERVAS)
+ * ============================================================================
+ * En Tailwind CSS v4 la directiva `@theme` define nuestras variables CSS de marca
+ * y genera automáticamente las clases utilitarias (`bg-primary`, `text-primary`,
+ * `bg-surface-alt`, `bg-dark`, `font-heading`, `font-body`, etc.).
+ *
+ * Para adaptar la identidad visual a otro negocio de servicios en 1 minuto
+ * (dentista, abogado, psicólogo, veterinaria, servicio técnico):
+ * cambia los códigos hexadecimales de `--color-primary`, `--color-secondary`
+ * y `--color-dark` aquí abajo. No necesitas tocar los componentes `.astro`.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---- Paleta de marca (Demo: Pulso Kine — Alta confianza clínica/profesional) ---- */
+  --color-primary: #0B6E69;         /* Azul petróleo clínico: botones principales y acentos (WCAG AA 5.9:1 con blanco) */
+  --color-primary-hover: #085551;   /* Tono más profundo en hover */
+  --color-secondary: #1D4ED8;       /* Azul cobalto: etiquetas secundarias y enlaces destacados */
+  --color-secondary-hover: #1E40AF;
+
+  /* ---- Superficies y tipografía ---- */
+  --color-surface: #FFFFFF;         /* Fondo base nítido y luminoso */
+  --color-surface-alt: #F4F7FA;     /* Gris hielo muy suave para alternar secciones */
+  --color-surface-card: #FFFFFF;    /* Tarjetas limpias */
+  --color-dark: #0F172A;            /* Navy pizarra profundo para CTA de cierre y Footer */
+  --color-text: #0F172A;            /* Texto principal de altísimo contraste */
+  --color-text-muted: #475569;      /* Texto secundario (subtítulos y bajadas) */
+  --color-border: #E2E8F0;          /* Bordes técnicos sutiles */
+
+  /* ---- Color accesible para botón flotante de WhatsApp ---- */
+  --color-whatsapp: #157A3E;
+  --color-whatsapp-hover: #116232;
+
+  /* ---- Tipografías geométricas modernas (cargadas en BaseLayout.astro) ---- */
+  --font-heading: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* `clip` evita desbordes horizontales en pantallas 390px sin romper `position: sticky` */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  /* Evita que el header fijo tape el título de cada sección al navegar por anclas */
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Oculta el marcador triangular nativo en `<summary>` porque usamos un ícono SVG propio */
+summary::-webkit-details-marker {
+  display: none;
+}

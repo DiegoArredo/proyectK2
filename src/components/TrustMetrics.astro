@@ -1,0 +1,37 @@
+---
+/**
+ * ============================================================================
+ * FRANJA DE MÉTRICAS DE CONFIANZA (src/components/TrustMetrics.astro)
+ * ============================================================================
+ * Muestra 4 indicadores concretos de autoridad justo debajo del Hero.
+ * En servicios profesionales (clínicas, estudios, oficios), estas cifras
+ * reducen la incertidumbre del visitante antes de ver precios o agendar.
+ */
+
+const { metrics } = Astro.props;
+---
+
+<section aria-label="Indicadores de respaldo" class="border-y border-border bg-surface-alt py-8 sm:py-10">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    {/*
+      Grilla mobile-first:
+      - `grid-cols-2`: 2 columnas compactas en celular (390px) para no ocupar demasiado alto.
+      - `lg:grid-cols-4`: 4 columnas en una sola fila en escritorio.
+    */}
+    <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+      {
+        metrics.map((metric) => (
+          <div class="rounded-2xl border border-border bg-surface-card p-4 shadow-2xs sm:p-5">
+            <dt class="text-xs font-semibold text-text-muted sm:text-sm">{metric.label}</dt>
+            <dd class="mt-1 font-heading text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">
+              {metric.value}
+            </dd>
+            {metric.detail && (
+              <p class="mt-1.5 text-xs leading-snug text-text-muted">{metric.detail}</p>
+            )}
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
