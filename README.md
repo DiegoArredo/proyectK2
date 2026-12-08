@@ -94,11 +94,28 @@ git push -u origin main
 
 ---
 
-## Despliegue gratuito en Cloudflare Pages
+## Despliegue gratuito en Cloudflare (Workers o Pages)
 
+Este proyecto ya viene preconfigurado con `.nvmrc` (Node 22), `wrangler.jsonc` (`assets.directory: "./dist"`) y CSS inline para desplegar sin fricción y con costo `$0` mensual.
+
+### Opción A: Cloudflare Workers (Static Assets — interfaz nueva por defecto)
+1. Sube tu repositorio a **GitHub** (o GitLab).
+2. Entra a [dash.cloudflare.com](https://dash.cloudflare.com/) → **Workers & Pages → Create → Import a repository**.
+3. Asegúrate de que `"name"` en `wrangler.jsonc` coincida exactamente con el nombre de tu Worker en Cloudflare.
+4. En **Build configuration** usa:
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+5. Haz clic en **Deploy**.
+
+### Opción B: Cloudflare Pages
 1. Conecta el repositorio en [dash.cloudflare.com](https://dash.cloudflare.com/) → **Workers & Pages → Create → Pages → Connect to Git**.
 2. Configura:
    - **Framework preset:** `Astro`
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-3. Haz clic en **Save and Deploy**. Al conectar un dominio `.cl` en **Custom domains**, recuerda actualizar `seo.siteUrl` y `seo.ogImage` en `src/data/siteData.js`.
+3. Haz clic en **Save and Deploy**.
+
+### Dominio propio `.cl` y HTTPS (recomendado)
+- Agrega tu dominio en **Settings → Domains & Routes → Add Custom Domain**.
+- En tu dominio en Cloudflare, activa **SSL/TLS → Edge Certificates → Always Use HTTPS**.
+- Actualiza `seo.siteUrl` y `seo.ogImage` en `src/data/siteData.js`.

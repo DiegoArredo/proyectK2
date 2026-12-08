@@ -1,0 +1,9 @@
+{
+  // IMPORTANTE: "name" debe coincidir exactamente con el nombre de tu Worker en Cloudflare Dashboard.
+  // Si en Cloudflare se llama distinto, cambia solo este valor.
+  "name": "template2",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist"
+  }
+}
